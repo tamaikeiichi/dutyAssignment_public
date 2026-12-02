@@ -1,44 +1,47 @@
-# Decision algorithm for work schedule using OR-Tools
-## files
+# OR-Tools を使った当直表作成アルゴリズム
+
+日本語 | [English](README.en.md)
+
+## ファイル
 ### dutyAssign.py
-main code (OR-Tools CP-SAT solver)
+メインコード（OR-Tools CP-SAT ソルバー）
 ### 20270104-20270131_input_sample.xlsx
-Sample input: the duty request table (当直希望表) for 2027-01-04 to 2027-01-31, with the last 10 days of the previous month as reference.
-Load it with 「当直希望表を読み込む」 in the app, then run 「最適解を計算する」.
-In this sample, 医師13 and 医師19 are the doctors allowed to work day and night on the same day (連続当直可).
+入力サンプル：2027-01-04〜2027-01-31 の当直希望表です。参考として前月末10日分の勤務実績も含みます。
+アプリの「当直希望表を読み込む」で読み込み、「最適解を計算する」で計算します。
+このサンプルでは、医師13と医師19が同じ日の昼夜連続勤務を許可された医師（連続当直可）です。
 ### 20270104-20270131_result_sample.xlsx
-Sample output: the duty schedule calculated from the sample input.
-It can also be loaded with 「先月の当直表を読み込む」 as previous-month data.
+出力サンプル：入力サンプルから計算した当直表です。
+「先月の当直表を読み込む」で、前月データとして読み込むこともできます。
 
-Both sample files are anonymized: all names are replaced with 医師01–医師19, and author information is removed from the file properties.
+どちらのサンプルも匿名化しています。氏名はすべて医師01〜医師19に置き換え、ファイルプロパティの作成者情報も削除しています。
 
-## Get started
-To install dependencies of python, run the following commands:
+## はじめに
+Python の依存ライブラリをインストールするには、次のコマンドを実行します。
 
 ```bash
 $ python.exe ./install_packages.py
 ```
 
-To install Electron and the JavaScript libraries (japanese-holidays, exceljs, tabulator-tables) listed in package.json:
+package.json に記載された Electron と JavaScript ライブラリ（japanese-holidays、exceljs、tabulator-tables）をインストールするには、次のコマンドを実行します。
 
 ```bash
 $ npm.cmd install
 ```
 
-To build, 
+ビルドするには、次のコマンドを実行します。
 
 ```bash
 $ npm.cmd run build:py
 $ npm.cmd run build
 ```
 
-The installer is created as `dist/当直表作成 Setup <version>.exe`, and an unpacked version that runs without installing is created in `dist/win-unpacked/`.
+インストーラーは `dist/当直表作成 Setup <version>.exe` として作成されます。インストールせずに実行できる展開版は `dist/win-unpacked/` に作成されます。
 
-### Adding files loaded at runtime
+### 実行時に読み込むファイルを追加する場合
 
-Only the files listed in `build.files` of package.json are packaged into the app.
-If you add a file that the app loads at runtime (a new .js / .html / .css file, an image, or a library file under `node_modules`), add it to `build.files` as well.
-Otherwise the packaged app fails to load it, while `npm.cmd start` keeps working because it reads files directly from the project folder.
+アプリにパッケージされるのは、package.json の `build.files` に記載されたファイルだけです。
+アプリが実行時に読み込むファイル（新しい .js / .html / .css ファイル、画像、`node_modules` 内のライブラリファイルなど）を追加した場合は、`build.files` にも追加してください。
+追加しないと、パッケージ版のアプリではそのファイルを読み込めません。一方、`npm.cmd start` はプロジェクトフォルダから直接ファイルを読むため、そのまま動いてしまいます。
 
 ```jsonc
 "files": [
@@ -53,27 +56,27 @@ Otherwise the packaged app fails to load it, while `npm.cmd start` keeps working
   "node_modules/exceljs/dist/exceljs.min.js",
   "node_modules/tabulator-tables/dist/js/tabulator.min.js",
   "node_modules/tabulator-tables/dist/css/tabulator.min.css",
-  "new-file.js"                                  // <- add new files here
+  "new-file.js"                                  // <- 新しいファイルはここに追加
 ]
 ```
 
-- `node_modules` is excluded as a whole (`!node_modules/**/*`) and only the files actually loaded are listed after it, so add a new library's file (e.g. its `dist/*.min.js`) explicitly.
-- A library required from `main.js` (main process) needs its whole folder, like `node_modules/japanese-holidays/**/*`.
-- `dutyAssign.exe` is not listed here; it is copied by `extraResources`.
+- `node_modules` は全体を除外し（`!node_modules/**/*`）、実際に読み込むファイルだけをその後に列挙しています。新しいライブラリを使う場合は、そのファイル（例：`dist/*.min.js`）を明示的に追加してください。
+- `main.js`（メインプロセス）から require するライブラリは、`node_modules/japanese-holidays/**/*` のようにフォルダごと必要です。
+- `dutyAssign.exe` はここには記載しません。`extraResources` でコピーされます。
 
-To check after building:
+ビルド後の確認方法：
 
 ```bash
-# list the files packaged into the app
+# アプリにパッケージされたファイルの一覧を表示
 $ npx.cmd @electron/asar list "dist/win-unpacked/resources/app.asar"
 
-# run the packaged app without installing and try the feature that uses the new file
+# インストールせずにパッケージ版を起動し、新しいファイルを使う機能を試す
 $ "dist/win-unpacked/当直表作成.exe"
 ```
 
-If the feature does not work only in the packaged app, compare the asar list with the files referenced in the HTML/JS (`<script src>`, `<link href>`, `require()`) and add the missing ones to `build.files`.
+パッケージ版でだけ機能が動かない場合は、asar の一覧と HTML/JS で参照しているファイル（`<script src>`、`<link href>`、`require()`）を比べ、足りないものを `build.files` に追加してください。
 
-Required libraries:
+必要なライブラリ：
 
 ```bash
 $ pip list
@@ -86,12 +89,12 @@ immutabledict             4.2.2
 importlib_metadata        8.7.0
 numpy                     2.0.2
 openpyxl                  3.1.5
-ortools                   9.0.9048  # highly recommended to use this version!
+ortools                   9.0.9048  # このバージョンの使用を強く推奨
 packaging                 25.0
 pandas                    2.3.3
 pefile                    2023.2.7
 pip                       25.2
-protobuf                  3.20.3    # highly recommended to use this version!
+protobuf                  3.20.3    # このバージョンの使用を強く推奨
 pyinstaller               6.16.0
 pyinstaller-hooks-contrib 2025.9
 python-dateutil           2.9.0.post0
