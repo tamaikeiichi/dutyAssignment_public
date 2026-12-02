@@ -2,6 +2,34 @@
 
 [日本語](README.md) | English
 
+## Usage
+
+1. **Load last month's duty schedule**
+   Open last month's final duty schedule (Excel) with 「先月の当直表を読み込む」.
+   The start date is set automatically to the day after the loaded period, and the duties of the last 10 days of the previous month are shown for reference.
+   Set the number of duties for each doctor (仮当直回数) so that the total 「仮当直回数の合計」 at the top matches 「今月の当直回数」 (it turns red when they differ).
+   Set closed days (休業日) and days with no duty needed (当直不要, a visiting doctor covers them) as needed.
+
+2. **Save and distribute the request table**
+   Save the request table for next month with 「現在の表をExcelで保存」.
+   Put the saved file in a shared folder and ask each doctor to fill in their requests.
+   Allowed entries are 「〇」 (want), 「×」 (unavailable), 「輪番」 (fixed rotation duty), and blank (either is fine).
+
+3. **Load the filled-in request table**
+   When everyone has filled it in, load it with 「当直希望表を読み込む」.
+
+4. **Check the doctors allowed to work day and night on the same day (日当直)**
+   From the 「昼夜連続勤務可」 button, select the doctors who want to work day and night in a row.
+
+5. **Calculate the optimal schedule**
+   Press 「最適解を計算する」. The result is shown in a separate window.
+   Press 「保存」 to save the duty schedule to Excel.
+   Use this file next month with 「先月の当直表を読み込む」.
+
+If no solution is found, adjust the number of duties (仮当直回数) or other settings as needed, and calculate again.
+
+You can try steps 2 onward with the sample files below.
+
 ## files
 ### dutyAssign.py
 main code (OR-Tools CP-SAT solver)
