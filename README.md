@@ -1,11 +1,17 @@
 # Decision algorithm for work schedule using OR-Tools
 ## files
 ### dutyAssign.py
-main code
-### input_1.xx.xlsx
-sample input
-### input_1.xx_assigned_scorexx.xlsx
-sample output
+main code (OR-Tools CP-SAT solver)
+### 20270104-20270131_input_sample.xlsx
+Sample input: the duty request table (当直希望表) for 2027-01-04 to 2027-01-31, with the last 10 days of the previous month as reference.
+Load it with 「当直希望表を読み込む」 in the app, then run 「最適解を計算する」.
+In this sample, 医師13 and 医師19 are the doctors allowed to work day and night on the same day (連続当直可).
+### 20270104-20270131_result_sample.xlsx
+Sample output: the duty schedule calculated from the sample input.
+It can also be loaded with 「先月の当直表を読み込む」 as previous-month data.
+
+Both sample files are anonymized: all names are replaced with 医師01–医師19, and author information is removed from the file properties.
+
 ## Get started
 To install dependencies of python, run the following commands:
 
