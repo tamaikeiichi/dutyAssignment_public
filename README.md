@@ -1,4 +1,7 @@
 # OR-Tools を使った当直表作成アルゴリズム
+
+日本語 | [English](README.en.md)
+
 ## ファイル
 ### dutyAssign.py
 メインコード（OR-Tools CP-SAT ソルバー）
