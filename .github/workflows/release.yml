@@ -14,6 +14,10 @@ permissions:
 jobs:
   build:
     runs-on: windows-latest
+    env:
+      # ランナーのコンソールは cp1252 のため、日本語・絵文字の print で落ちないよう UTF-8 モードにする
+      PYTHONUTF8: '1'
+      PYTHONIOENCODING: utf-8
     defaults:
       run:
         shell: bash
