@@ -78,7 +78,7 @@ def main():
     for package, version in packages.items():
         if not install_package(package, version):
             print(f"\n🚨 **エラーが発生したため、インストールを中止します。**")
-            break
+            sys.exit(1)
     else:
         print("\n✨ **すべてのパッケージのインストールが完了しました。**")
 
