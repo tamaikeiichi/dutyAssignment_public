@@ -38,6 +38,12 @@ packages = {
     "pyinstaller": "6.16.0",
 }
 
+# PyPI から削除されたバージョンは、公式 GitHub リリースの wheel から入れる
+# ortools 9.0〜9.4 は PyPI から削除済み（Windows / Python 3.9 用）
+WHEEL_URLS = {
+    ("ortools", "9.0.9048"): "https://github.com/google/or-tools/releases/download/v9.0/ortools-9.0.9048-cp39-cp39-win_amd64.whl",
+}
+
 def install_package(package_name, version):
     """指定されたパッケージとバージョンをインストールします。--trusted-hostオプションを含みます。"""
     try:
@@ -47,10 +53,12 @@ def install_package(package_name, version):
             "-m", 
             "pip", 
             "install", 
-            f"{package_name}=={version}",
+            WHEEL_URLS.get((package_name, version), f"{package_name}=={version}"),
             "--trusted-host", "pypi.org",
             "--trusted-host", "files.pythonhosted.org"
         ]
+        if (package_name, version) in WHEEL_URLS:
+            command += ["--trusted-host", "github.com", "--trusted-host", "objects.githubusercontent.com"]
         
         print(f"\n--- インストール開始: **{package_name}** ({version}) ---")
         
